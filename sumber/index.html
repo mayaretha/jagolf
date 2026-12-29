@@ -109,6 +109,7 @@ dialog::backdrop{background:#000a}
 .about{margin-top:40px;background:var(--soft);padding-block:32px}.about h2{font-size:16px;margin-bottom:6px}.about p{margin-bottom:6px;font-size:12px;line-height:1.5}
 .empty{grid-column:1/-1;padding:40px 16px;text-align:center;background:var(--soft);border-radius:16px}
 @media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
+@media(min-width:601px) and (max-width:1200px){#list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.chips button{min-height:46px}dialog{max-height:92vh}.sh{max-width:520px}}
 #up{position:fixed;padding:0;display:grid;place-items:center;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:44px;height:44px;transition:opacity .3s;border-radius:50%;background:var(--green);color:#fff;border:2px solid #fff;font-size:22px;z-index:4}#up[hidden]{display:none}#up.diam:not(:focus-visible){opacity:0;pointer-events:none}
 #list img:not([src]){visibility:hidden}
 button,a,select,input{touch-action:manipulation}
