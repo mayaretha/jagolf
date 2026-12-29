@@ -13,11 +13,12 @@ const hash=(...x)=>{const h=cr.createHash('sha1');x.forEach(y=>h.update(y));retu
   const ob=x=>Array.isArray(x)?'['+x.map(ob).join()+']':x&&typeof x==='object'?'{'+Object.entries(x).filter(e=>e[1]!==undefined).map(([k,y])=>(/^[a-z_]\w*$/i.test(k)?k:JSON.stringify(k))+':'+ob(y)).join()+'}':JSON.stringify(x);
   const lap=`const COURSES=${ob(C)},PHOTOS=${ob(P)},POS=${ob(O)};`,tip=`const TIPS=${ob(T)};`;
   const ayu=await mini(rd('sumber/ayunan.js'),'js');fs.writeFileSync(D+'ayunan.js',ayu);
+  const par=await mini(rd('sumber/partner.js'),'js'),ran=await mini(rd('sumber/range.js'),'js');fs.writeFileSync(D+'partner.js',par);fs.writeFileSync(D+'range.js',ran);
   let h=rd('sumber/index.html');
   const css=h.match(/<style>([\s\S]*?)<\/style>/)[1];h=h.replace(css,()=>'\0CSS\0');
   const app=h.match(/<script>([\s\S]*?)<\/script><\/body>/)[1];h=h.replace(app,()=>'\0APP\0');
-  const v={'lapangan.js':hash(lap),'tips-semua.js':hash(tip),'en.js':hash(rd('en.js')),'geo.js':hash(rd('geo.js')),'ayunan.js':hash(ayu)},vp=hash(...fs.readdirSync(D+'peta').sort().map(f=>rd('peta/'+f)));
-  let a=app;for(const f of['tips-semua.js','en.js','geo.js','ayunan.js'])if(!a.includes(`js('${f}')`))throw Error(f);else a=a.replaceAll(`js('${f}')`,`js('${f}?v=${v[f]}')`);
+  const v={'lapangan.js':hash(lap),'tips-semua.js':hash(tip),'en.js':hash(rd('en.js')),'geo.js':hash(rd('geo.js')),'ayunan.js':hash(ayu),'partner.js':hash(par),'kartu.js':hash(rd('kartu.js')),'range.js':hash(ran)},vp=hash(...fs.readdirSync(D+'peta').sort().map(f=>rd('peta/'+f)));
+  let a=app;for(const f of['tips-semua.js','en.js','geo.js','ayunan.js','partner.js','kartu.js','range.js'])if(!a.includes(`js('${f}')`))throw Error(f);else a=a.replaceAll(`js('${f}')`,`js('${f}?v=${v[f]}')`);
   if(!a.includes(`>>3)+'.json'`))throw Error('peta');a=a.replace(`>>3)+'.json'`,`>>3)+'.json?v=${vp}'`);
   const js=await mini(a,'js'),cs=await mini(css,'css');
   h=h.replace('src="lapangan.js"',`src="lapangan.js?v=${v['lapangan.js']}"`).replace('\0CSS\0',()=>cs).replace('\0APP\0',()=>js);
