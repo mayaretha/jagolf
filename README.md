@@ -16,7 +16,8 @@ Lalu buka http://localhost:8000.
 
 | Berkas | Isi |
 | --- | --- |
-| `index.html` | Tampilan dan logika aplikasi |
+| `sumber/index.html` | Tampilan dan logika aplikasi (edit yang ini) |
+| `susun.cjs` | Menyusun `index.html`, `sw.js`, `lapangan.js`, dan `tips-semua.js`. Jalankan `node susun.cjs` setelah mengubah sumber atau data |
 | `data.js`, `luar.js` | Data lapangan di Jawa dan luar Jawa |
 | `tips.js`, `en.js` | Kondisi dan tips, serta terjemahan Inggris |
 | `geo.js`, `pos.js`, `peta/` | Peta, posisi, dan layout (8 lapangan per berkas, mengikuti urutan data) |
