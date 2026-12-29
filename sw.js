@@ -1,6 +1,6 @@
 // Menyimpan aplikasi di perangkat. APP dan FOTO diisi oleh susun.cjs dari isi berkasnya,
 // jadi simpanan lama otomatis diganti setiap kali aplikasi diperbarui.
-const APP='app-9ee0a9cb',FOTO='foto-54029408',AWAL=["./","lapangan.js?v=d7661f46","tips-semua.js?v=bab2f8b3","font/figtree.woff2"];
+const APP='app-47d57b1c',FOTO='foto-5d630cf1',AWAL=["./","lapangan.js?v=72286a78","tips-semua.js?v=25bd5da6","font/figtree.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(AWAL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^(app|foto)-/.test(x)&&x!==APP&&x!==FOTO).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const ambil=async(req,nama)=>{const c=await caches.open(nama),r=await fetch(req);if(r.status===200)await c.put(req,r.clone());return r};
@@ -14,6 +14,6 @@ self.addEventListener('fetch',e=>{
     e.respondWith((async()=>{const old=await caches.match('./');if(!old)return net;
       return Promise.race([net.catch(()=>old),new Promise(ok=>setTimeout(ok,300,old))])})());
     return}
-  const foto=/\/photos\//.test(u.pathname);
+  const foto=/\/(photos|satelit)\//.test(u.pathname);
   if(foto||u.searchParams.has('v')||/\/font\//.test(u.pathname))e.respondWith((async()=>await caches.match(q)||ambil(q,foto?FOTO:APP))());
 });

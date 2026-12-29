@@ -14,6 +14,6 @@ self.addEventListener('fetch',e=>{
     e.respondWith((async()=>{const old=await caches.match('./');if(!old)return net;
       return Promise.race([net.catch(()=>old),new Promise(ok=>setTimeout(ok,300,old))])})());
     return}
-  const foto=/\/photos\//.test(u.pathname);
+  const foto=/\/(photos|satelit)\//.test(u.pathname);
   if(foto||u.searchParams.has('v')||/\/font\//.test(u.pathname))e.respondWith((async()=>await caches.match(q)||ambil(q,foto?FOTO:APP))());
 });

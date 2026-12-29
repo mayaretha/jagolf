@@ -40,7 +40,7 @@ const TIPS={
 'mountain-view':['Berbukit, sempit','Sangat terawat. Pendek, 5.583 m, tetapi sempit, dengan 5 par 3 dan 5 par 5.',['Taruh bola di posisi aman, jangan tergiur jarak','Di tee yang tinggi, kurangi satu stik','Berangkat lebih awal, jalannya curam']],
 'dago':['Berlereng curam, hutan pinus','Green terawat, fairway sempit dan dibatasi lereng. Bola dari fairway sebelah kadang nyasar.',['Utamakan fairway, bola di lereng sulit dipukul','Waspada bola dari hole sebelah','Bawa bola dan air cadangan']],
 'jatinangor':['Pegunungan, sekitar 1.000 mdpl','Green bentgrass mulus dan menantang. Fairway campuran rumput, bunker lembut tetapi berkerikil.',['Pukul putt halus di green bentgrass','Bola terbang sedikit lebih jauh di ketinggian','Singkirkan kerikil sesuai aturan lokal sebelum memukul dari bunker']],
-'bandung-indah':['Datar di selatan Bandung','INFO_KURANG',['Telepon dulu untuk tarif dan kondisi green']],
+'bandung-indah':['Datar di selatan Bandung','Area lapangan disebut terawat, tetapi clubhouse dan ruang ganti sudah tua. Akhir pekan ramai (Mei 2026).',['Telepon dulu untuk tarif dan kondisi green']],
 'cirebon':['Parkland dekat kota','Sedang membaik menurut ulasan: green mulai bagus, fairway sedang diperbaiki. Buggy tersedia.',['Periksa posisi bola, kondisi fairway belum merata','Main pagi, Pantura cepat panas']],
 'ngamplang':['Pegunungan, naik turun panjang','Sejuk dengan pemandangan bagus. Sembilan hole dengan tanjakan dan turunan panjang.',['Cocok untuk melatih akurasi','Tambah stik di hole menanjak','Pakai sepatu bersol kuat']],
 'cibodas':['Kaki Gunung Gede Pangrango','INFO_KURANG',['Bawa jaket dan jas hujan, cuaca gunung cepat berubah','Pastikan jam buka sebelum berangkat']],
@@ -51,13 +51,13 @@ const TIPS={
 'candi':['Berbukit, 9 hole','Ulasan menyebut sangat menantang dengan pemandangan bagus.',['Pas untuk melatih pukulan pendek','Mainkan dua putaran dengan tee berbeda kalau ingin 18 hole']],
 'manyaran':['Ringan untuk pemula','Ulasan menyebut cocok untuk latihan, caddie ramah.',['Bagus untuk ronde pertama','Minta caddie mengoreksi arah bidikan']],
 'borobudur':['Dikelilingi gunung','Disebut paling terawat di Jawa Tengah. Punya green pulau.',['Di green pulau, bidik tengah dan ambil stik lebih panjang','Lapangan pendek, fairway wood dari tee sudah cukup']],
-'adi-soemarmo':['Dekat bandara Solo','INFO_KURANG',['Main pagi supaya tidak kepanasan','Telepon dulu, akses kawasan bandara bisa berubah']],
+'adi-soemarmo':['Dekat bandara Solo','Fairway dan green disebut terawat menurut ulasan lama yang tidak bertanggal.',['Main pagi supaya tidak kepanasan','Telepon dulu, akses kawasan bandara bisa berubah']],
 'tritih':['Pesisir selatan, dekat bandara Cilacap','Tidak besar, tetapi terawat menurut ulasan.',['Waspadai angin laut di siang hari','Tanya apakah tamu di luar Pertamina boleh main hari itu']],
 'wijayakusuma':['Sembilan hole','Ulasan menyebut lapangan menantang dengan caddie sopan.',['Cocok untuk ronde singkat dan murah']],
 'prima':['Pendek, hampir semua par 3','Ulasan menyebut 8 hole: 6 par 3 dan 2 par 4, jarak antar hole sangat dekat.',['Bawa wedge dan besi pendek saja','Waspada bola dari hole sebelah','Tersedia pelatih untuk pemula']],
 'mrica':['Bukit dan lembah, tepi waduk','Cukup terawat dengan kontur menantang.',['Pilih stik menurut beda tinggi, bukan hanya jarak','Angin dari waduk bisa membelokkan bola']],
-'cepu':['Sembilan hole lokal','INFO_KURANG',['Cepu panas, ambil jam pagi','Pastikan jam terima tamu umum']],
-'tidar':['Dekat Bukit Tidar','INFO_KURANG',['Alamatnya sama dengan Borobudur International, kemungkinan lapangan yang sama. Pastikan saat menelepon']],
+'cepu':['Sembilan hole lokal','Rumput dirawat setiap hari menurut pengawas lapangan (Januari 2024).',['Cepu panas, ambil jam pagi','Pastikan jam terima tamu umum']],
+'tidar':['Dekat Bukit Tidar','Kalau memang sama dengan Borobudur International, ulasan Mei 2024 menyebutnya sangat terawat.',['Alamatnya sama dengan Borobudur International, kemungkinan lapangan yang sama. Pastikan saat menelepon']],
 'merapi':['Lereng gunung, 800 mdpl','Kondisi baik tetapi berubah menurut musim. Arah tumbuh rumput di green sangat berpengaruh, ada batu vulkanik.',['Tanya caddie arah tumbuh rumput sebelum putting','Hindari area batu, lebih baik drop daripada merusak stik','Main pagi agar Merapi terlihat dan angin tenang']],
 'adisutjipto':['Alami, banyak pohon','Green kecil dan menonjol, menantang. Buggy dinilai sudah tua.',['Latih chip, green kecil sering terlewat','Ambil stik yang mendarat di tengah green','Beri diri satu ronde untuk mengenal tata letaknya']],
 'hyatt':['Taman hotel, 9 hole','Ulasan positif untuk pemula, caddie membantu dan peralatan dirawat.',['Fokus wedge dan besi pendek, par hanya 30','Bagus untuk mengajak pemula']],
@@ -73,5 +73,5 @@ const TIPS={
 'petrokimia':['Sembilan hole, ada air','Fairway rumput gajah terpangkas rapi dengan bunker dan air.',['Pukul bola lebih turun di rumput gajah','Main pagi, Gresik panas']],
 'abd-saleh':['Parkland, 6.320 m','Dipagari pohon, dengan bunker dan banyak air. Green disebut terawat.',['Utamakan posisi di antara pepohonan','Bawa bola cadangan untuk hole berair','Bawa identitas untuk masuk kawasan militer']],
 'glantangan':['Panjang, area kebun','Sudah dibuka lagi untuk umum menurut ulasan. Menantang dan panjang, clubhouse sangat terbatas.',['Bawa bola dan perlengkapan sendiri, tidak ada toko golf','Siapkan fairway wood karena banyak hole panjang']],
-'dhoho':['Perkebunan dekat bandara Dhoho','INFO_KURANG',['Pastikan dulu apakah 18 hole sudah dibuka','Pakai mobil tinggi, aksesnya lewat perkebunan']]
+'dhoho':['Perkebunan dekat bandara Dhoho','Selesai dibangun Februari 2026 dengan rumput Zoysia. Per April 2026 rumputnya masih tahap akhir pertumbuhan.',['Pastikan dulu apakah 18 hole sudah dibuka','Pakai mobil tinggi, aksesnya lewat perkebunan']]
 };
