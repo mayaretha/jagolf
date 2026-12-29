@@ -4,8 +4,10 @@
 <meta name="claude:search" content="Jagolf, aplikasi daftar lapangan golf di seluruh Indonesia dalam bahasa Indonesia dan Inggris. Cari dan saring menurut provinsi di Jawa atau pulau di luar Jawa, hari main, dan anggaran green fee, lihat kondisi lapangan, tips bermain, layout, peta, tarif golf malam, plus minus, dan foto, simpan favorit, tandai lapangan yang sudah pernah dimainkan, lalu bandingkan sampai tiga lapangan. Header foto lapangan layar penuh yang bergantian, dengan kartu foto di bawahnya. Nama lain: direktori lapangan golf, perbandingan green fee, golf course finder.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a13);--ink:light-dark(#12241a,#eef4ea);--mute:light-dark(#526058,#a9b8ae);--line:light-dark(#d5ddd3,#2b3d32);--card:light-dark(#fff,#14251b);--soft:light-dark(#eef4e4,#1a2f22);--green:#0f5a36;--link:light-dark(#0f5a36,#8fd6a5);--flag:#e5372b;--minus:light-dark(#b3261e,#ff9d92)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#12241a;--mute:#526058;--line:#d5ddd3;--card:#fff;--soft:#eef4e4;--green:#0f5a36;--link:#0f5a36;--flag:#e5372b;--minus:#b3261e}
+/* Tanpa light-dark(): Safari di iOS sebelum 17.5 belum mendukungnya. */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1a13;--ink:#eef4ea;--mute:#a9b8ae;--line:#2b3d32;--card:#14251b;--soft:#1a2f22;--link:#8fd6a5;--minus:#ff9d92}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1a13;--ink:#eef4ea;--mute:#a9b8ae;--line:#2b3d32;--card:#14251b;--soft:#1a2f22;--link:#8fd6a5;--minus:#ff9d92}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
@@ -85,7 +87,7 @@ dialog::backdrop{background:#000a}
 .about{margin-top:40px;background:var(--soft);padding-block:32px}.about h2{font-size:16px;margin-bottom:6px}.about p{max-width:90ch;margin-bottom:6px;font-size:12px;line-height:1.5}
 .empty{grid-column:1/-1;padding:40px 16px;text-align:center;background:var(--soft);border-radius:16px}
 @media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
-#up{position:fixed;left:calc(50% - 24px);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;border:2px solid #fff;font-size:22px;z-index:4}#up[hidden]{display:none}
+#up{position:fixed;padding:0;display:grid;place-items:center;left:calc(50% - 24px);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;border:2px solid #fff;font-size:22px;z-index:4}#up[hidden]{display:none}
 button,a,select,input{touch-action:manipulation}
 @media(max-width:600px){
 header .w{min-height:0;padding-block:28px 88px}
@@ -96,7 +98,13 @@ h1{font-size:92px}header p{font-size:16px;margin-top:12px}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.chips button{flex:none}
 .row{margin-top:20px}.pr b{font-size:16px}
 #bar span{font-size:14px}#bar{gap:6px}
-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px))}
+dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;padding:0 14px calc(16px + env(safe-area-inset-bottom,0px))}
+dialog>.row{position:sticky;top:0;z-index:2;background:var(--card);padding:10px 0}
+#tbl{overflow:visible}#tbl table{display:block;min-width:0;width:100%}#tbl tbody{display:block}
+#tbl tr{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));column-gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+#tbl :is(th,td){display:block;width:auto;min-width:0;border:0;padding:0;overflow-wrap:anywhere;font-size:15px}
+#tbl tr>th:first-child{grid-column:1/-1;color:var(--mute);font-size:13px;padding-bottom:4px}
+#tbl tr:first-child{position:sticky;top:64px;z-index:1;background:var(--card);border-bottom:2px solid var(--green)}#tbl tr:first-child>th:first-child{display:none}
 table{font-size:14px;table-layout:fixed;min-width:0}th,td{min-width:0;padding:9px 6px;overflow-wrap:break-word}th:first-child{min-width:0;width:74px;font-size:13px}
 }
 </style></head><body>
@@ -184,7 +192,7 @@ $('all').addEventListener('pointerover',e=>{const g=e.target.closest('[data-g]')
 let rw=innerWidth;addEventListener('resize',()=>{if(rw!==innerWidth){rw=innerWidth;draw()}});
 const bar=()=>{$('bar').hidden=!st.cmp.length;$('bt').textContent=st.cmp.length+t(' dari 3 dipilih',' of 3 selected');$('open').disabled=st.cmp.length<2;$('open').textContent=st.cmp.length<2?t('Pilih 1 lagi','Pick 1 more'):t('Bandingkan','Compare')};
 const table=()=>{const C=st.cmp.map(i=>X(COURSES.find(c=>c.id===i))),li=a=>a.map(x=>`<div style="margin-bottom:8px">${esc(x)}</div>`).join('');
- $('tbl').innerHTML='<table><tr><th></th>'+C.map(c=>`<th>${esc(c.n)}</th>`).join('')+'</tr>'+[[t('Lokasi','Location'),c=>esc(pl(c.k))],[t('Sen–Jum','Mon–Fri'),c=>fee(c.wd)],[t('Sab–Min','Sat–Sun'),c=>fee(c.we)],[t('Hole / par','Holes / par'),c=>(c.h||'?')+' / '+(c.par||'?')],[t('Panjang','Length'),c=>esc(c.len||t('Belum ada','Unknown'))],[t('Perancang','Designer'),c=>esc(c.des||t('Belum ada','Unknown'))],[t('Kondisi','Condition'),c=>esc(c.tp[1]==='INFO_KURANG'?t('Belum ada ulasan','No reviews yet'):c.tp[1])],[t('Golf malam','Night golf'),c=>c.ng?(c.ng.r?c.ng.r.map(x=>x.join(' ')).join('<br>'):esc(c.ng.n)):t('Tidak ditemukan','Not found')],[t('Plus','Pros'),c=>li(c.plus)],[t('Minus','Cons'),c=>li(c.min)],[t('Sumber','Source'),c=>`<a href="${esc(c.src)}">${Qn()[c.q]}${c.d?', '+esc(c.d):''}</a>`]].map(([h,f])=>`<tr><th>${h}</th>${C.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`).join('')+'</table>'};
+ $('tbl').innerHTML='<table><tr><th></th>'+C.map(c=>`<th>${esc(c.n)}</th>`).join('')+'</tr>'+[[t('Lokasi','Location'),c=>esc(pl(c.k))],[t('Sen–Jum','Mon–Fri'),c=>fee(c.wd)],[t('Sab–Min','Sat–Sun'),c=>fee(c.we)],[t('Hole / par','Holes / par'),c=>(c.h||'?')+' / '+(c.par||'?')],[t('Panjang','Length'),c=>esc(c.len||t('Belum ada','Unknown'))],[t('Perancang','Designer'),c=>esc(c.des||t('Belum ada','Unknown'))],[t('Kondisi','Condition'),c=>esc(c.tp[1]==='INFO_KURANG'?t('Belum ada ulasan','No reviews yet'):c.tp[1])],[t('Golf malam','Night golf'),c=>c.ng?(c.ng.r?c.ng.r.map(x=>x.join(' ')).join('<br>'):esc(c.ng.n)):t('Tidak ditemukan','Not found')],[t('Plus','Pros'),c=>li(c.plus)],[t('Minus','Cons'),c=>li(c.min)],[t('Sumber','Source'),c=>`<a href="${esc(c.src)}">${Qn()[c.q]}${c.d?', '+esc(c.d):''}</a>`]].map(([h,f])=>`<tr><th>${h}</th>${C.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`).join('')+'</table>';$('tbl').style.setProperty('--n',C.length)};
 $('form').addEventListener('submit',e=>e.preventDefault());
 ['q','bud','sort'].forEach(i=>$(i).addEventListener('input',draw));
 $('day').addEventListener('click',e=>{const x=e.target.dataset.d;if(x){st.d=x;save();draw()}});
