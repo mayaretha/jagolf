@@ -214,7 +214,7 @@ $('list').addEventListener('click',async e=>{const tb=e.target.closest('[data-t]
  if(c){const i=c.dataset.c,k=st.cmp.indexOf(i);if(k>=0)st.cmp.splice(k,1);else if(st.cmp.length<3)st.cmp.push(i);else{$('bt').textContent=t('Maksimal 3 lapangan','3 courses at most');return}const on=st.cmp.includes(i);c.setAttribute('aria-pressed',on);c.textContent=on?t('Dipilih','Selected'):t('Bandingkan','Compare');bar()}});
 $('open').onclick=()=>{table();$('dlg').showModal()};$('bc').onclick=()=>$('big').close();$('cls').onclick=()=>$('dlg').close();$('clr').onclick=()=>{st.cmp=[];draw()};
 $('list').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.replaceWith(document.createRange().createContextualFragment(art({id:'x'})))},true);
-const np=Object.keys(PHOTOS).length,ns=Object.values(PHOTOS).filter(f=>f.t.startsWith('Citra')).length;const H=['merapi','ria-bintan','sedayu','new-kuta','cengkareng','laguna-bintan','dhoho','kosaido','imperial','pandawa','royale','parahyangan'].map(i=>COURSES.find(c=>c.id===i));let hi=0,ht;
+const np=Object.keys(PHOTOS).length,ns=Object.values(PHOTOS).filter(f=>f.t.startsWith('Citra')).length;const H=['merapi','ria-bintan','sedayu','new-kuta','finna','kemayoran','dhoho','kosaido','imperial','pandawa','royale','parahyangan'].map(i=>COURSES.find(c=>c.id===i));let hi=0,ht;
 $('sls').innerHTML=H.map(c=>`<div class="sl"></div>`).join('');
 const thumbs=()=>$('th').innerHTML=H.map((c,i)=>`<button type="button" data-h="${i}" aria-pressed="${i===hi}">${esc(c.n)}<small>${esc(pl(c.k))}${c.wd?`, ${t('mulai','from')} ${rp(c.wd[0])}`:''}</small></button>`).join('');
 // Foto header bergeser tiap 3 detik. Foto berikutnya diunduh dulu supaya tidak tampil kosong
