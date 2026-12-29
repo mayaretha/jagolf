@@ -19,7 +19,7 @@ Lalu buka http://localhost:8000.
 | `index.html` | Tampilan dan logika aplikasi |
 | `data.js`, `luar.js` | Data lapangan di Jawa dan luar Jawa |
 | `tips.js`, `en.js` | Kondisi dan tips, serta terjemahan Inggris |
-| `geo.js`, `peta/` | Peta, posisi, dan layout (8 lapangan per berkas, mengikuti urutan data) |
+| `geo.js`, `pos.js`, `peta/` | Peta, posisi, dan layout (8 lapangan per berkas, mengikuti urutan data) |
 | `photos/`, `logo/` | Foto lapangan dan logo |
 
 ## Sumber dan hak cipta

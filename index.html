@@ -130,7 +130,7 @@ table{font-size:14px;table-layout:fixed;min-width:0}th,td{min-width:0;padding:9p
 <dialog id="big" aria-labelledby="bh"><div class="row" style="margin-top:0"><h2 id="bh"></h2><button class="cmp" id="bc" data-en="Close">Tutup</button></div><div class="z" id="bz"></div></dialog>
 <div id="bar" hidden><span id="bt"></span><button id="open">Bandingkan</button><button id="clr" data-en="Clear">Hapus</button></div>
 <dialog id="dlg" aria-labelledby="dh"><div class="row" style="margin-top:0"><h2 id="dh" data-en="Comparison">Perbandingan</h2><button class="cmp" id="cls" data-en="Close">Tutup</button></div><div class="scroll" id="tbl"></div></dialog>
-<script src="data.js"></script><script src="tips.js"></script><script src="luar.js"></script><script src="en.js"></script><script src="geo.js"></script>
+<script src="data.js"></script><script src="tips.js"></script><script src="luar.js"></script><script src="pos.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=()=>{try{return JSON.parse(localStorage.golfJawa)||{}}catch{return{}}},sv=load();
@@ -174,7 +174,9 @@ const card=c=>{const f=PHOTOS[c.id];return `<article><div class="ph">${f?`<img d
 </div><div class="tb">${[['i','Info'],['k',t('Kondisi','Condition')],['l','Layout'],['m',t('Peta','Map')]].map(([k,n])=>`<button data-t="${k}" data-i="${c.id}" aria-pressed="${k==='i'}">${n}</button>`).join('')}</div><div class="in" style="padding-top:14px"><div class="pane" id="p-${c.id}">${inf(c)}</div>
 <div class="ft"><a href="${map(c)}">Google Maps</a><button class="cmp" data-c="${c.id}" aria-pressed="${st.cmp.includes(c.id)}">${st.cmp.includes(c.id)?t('Dipilih','Selected'):t('Bandingkan','Compare')}</button></div></div></article>`};
 const grp=[[['Lihat','Show'],['Semua','Golf malam','Favorit','Sudah pernah']],[['Pulau Jawa','Java'],[...new Set(COURSES.filter(c=>!c.x||c.p.startsWith('Jawa')).map(c=>c.p))]],[['Luar Jawa','Other islands'],[...new Set(COURSES.filter(c=>c.x&&!c.p.startsWith('Jawa')).map(c=>c.p))]]],cnt=p=>p==='Favorit'?' ('+st.fav.size+')':p==='Sudah pernah'?' ('+st.been.size+')':'';
-const over=L=>{const px=c=>[(pos(c)[1]-105)*1000,(-pos(c)[0]-5.6)*1000],q=L.length?L.map(px):[[-9000,-10000],[35000,3500]];const el=$('all'),W=el.clientWidth||900,Hh=Math.min(400,Math.max(230,innerWidth*.34)),A=W/Hh;
+// geo.js (peta) dan en.js (Inggris) dimuat belakangan supaya daftar tampil lebih dulu
+const js=f=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=f;x.onload=ok;x.onerror=()=>{x.remove();no()};document.head.append(x)});let last;
+const over=L=>{last=L;if(typeof GEO==='undefined'){$('all').style.minHeight=Math.min(400,Math.max(230,innerWidth*.34))+'px';return}const px=c=>[(pos(c)[1]-105)*1000,(-pos(c)[0]-5.6)*1000],q=L.length?L.map(px):[[-9000,-10000],[35000,3500]];const el=$('all'),W=el.clientWidth||900,Hh=Math.min(400,Math.max(230,innerWidth*.34)),A=W/Hh;
  let x0=Math.min(...q.map(p=>p[0])),x1=Math.max(...q.map(p=>p[0])),y0=Math.min(...q.map(p=>p[1])),y1=Math.max(...q.map(p=>p[1]));let w=Math.max(500,(x1-x0)*1.14,(y1-y0)*1.35*A),h=w/A,cx=(x0+x1)/2,cy=(y0+y1)/2;const u=w/W,X=cx-w/2,Y=cy-h/2;const placed=[];
  const city=GEO.city.map(([n,a,b])=>[n,(b-105)*1000,(-a-5.6)*1000]).filter(([n,a,b])=>a>X&&a<X+w&&b>Y&&b<Y+h&&n!=='Pakalongan').filter(([n,a,b])=>{if(placed.some(([c,d])=>Math.abs(c-a)<92*u&&Math.abs(d-b)<24*u))return 0;placed.push([a,b]);return 1});
  el.innerHTML=`<svg viewBox="${X} ${Y} ${w} ${h}" aria-label="${t('Peta lapangan yang ditampilkan','Map of the courses shown')}"><path d="${GEO.other}" fill="#dfe3dc"/><path d="${GEO.land}" fill="#e6efcf" stroke="#86ab7a" stroke-width="${1.2*u}"/><path d="${GEO.road}" fill="none" stroke="#e0ae62" stroke-width="${(w>12000?.7:1.6)*u}"/><g font-family="Figtree,sans-serif" font-size="${13*u}" fill="#3c4a42" stroke="#e6efcf" stroke-width="${3*u}" paint-order="stroke" text-anchor="middle">${city.map(([n,a,b])=>`<text x="${a}" y="${b+20*u}">${n}</text>`).join('')}</g>${L.map(c=>{const [a,b]=px(c),z=w>12000?.6:1;return `<g class="pin" data-g="${c.id}"><title>${esc(c.n)}</title><circle cx="${a}" cy="${b}" r="${14*z*u}" fill="transparent"/><circle cx="${a}" cy="${b}" r="${6.5*z*u}" fill="#e5372b" stroke="#fff" stroke-width="${1.4*u}"/></g>`}).join('')}</svg><p>${t('Ketuk titik untuk membuka lapangannya','Tap a dot to open its course')}</p>`};
@@ -216,13 +218,13 @@ const hero=i=>{hi=i;slide(i);if(document.readyState==='complete')slide((i+1)%H.l
 $('th').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){clearInterval(ht);hero(+b.dataset.h)}});
 $('up').onclick=()=>$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});addEventListener('scroll',()=>{$('up').hidden=scrollY<1200},{passive:true});
 hero(0);addEventListener('load',()=>slide((hi+1)%H.length));if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ht=setInterval(()=>hero((hi+1)%H.length),7000);
-const setLang=l=>{lang=l;document.documentElement.lang=l;
+const setLang=async l=>{if(l==='en'&&typeof EN==='undefined')try{await js('en.js')}catch{l='id'}lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-en]').forEach(x=>{x._id??=x.innerHTML;x.innerHTML=l==='en'?x.dataset.en:x._id});
  const q=$('q');q._id??=q.placeholder;q.placeholder=l==='en'?q.dataset.ph:q._id;
  $('up').setAttribute('aria-label',t('Kembali ke pencarian','Back to search'));$('list').setAttribute('aria-label',t('Daftar lapangan','Course list'));
  $('lead').textContent=t(`Jagoan cari lapangan golf se-Indonesia. Green fee, lokasi, dan plus minus ${COURSES.length} lapangan dari Aceh sampai Papua.`,`Your ace for finding golf courses across Indonesia. Green fees, locations, pros and cons of ${COURSES.length} courses from Aceh to Papua.`);
  $('phn').textContent=t(`Foto tersedia untuk ${np} lapangan, dengan tautan sumber di setiap foto. Tanggal pemotretan sering tidak dicantumkan sumbernya. Untuk foto pengunjung terbaru, buka Google Maps di kartunya.`,`Photos are available for ${np} courses, each linked to its source. Sources often do not say when a photo was taken. For recent visitor photos, open Google Maps on the card.`);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));thumbs();draw()};
-document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==lang){setLang(b.dataset.lang);save()}};
-setLang(lang);
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==lang)setLang(b.dataset.lang).then(save)};
+{const l=lang;lang='id';setLang(l).then(()=>js('geo.js')).then(()=>over(last)).catch(()=>{$('all').hidden=true})}
 }</script></body></html>
