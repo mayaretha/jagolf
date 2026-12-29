@@ -30,7 +30,9 @@ header .by{font-size:15px;font-weight:700;letter-spacing:.04em;margin:6px 0 0 4p
 .tools{position:relative;margin-top:-64px;background:var(--card);border-radius:16px;box-shadow:0 6px 28px #0004;padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 label,.lab{display:block;font-size:14px;font-weight:700}
 input[type=search],select{width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
-input[type=range]{width:100%;height:34px;margin-top:10px;accent-color:var(--flag)}
+input[type=range]{display:block;width:100%;height:28px;margin:0;accent-color:var(--flag);cursor:pointer}
+.rg{display:flex;align-items:center;gap:8px;margin-top:4px}.rg>div{flex:1;min-width:0}.rg small{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;line-height:16px;color:var(--mute);white-space:nowrap}
+.rg button{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:22px;line-height:1}.rg button[aria-disabled=true]{opacity:.4;cursor:default}
 .seg{display:flex;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{flex:1;height:43px}
 button{font:700 15px Figtree,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
@@ -93,7 +95,7 @@ button,a,select,input{touch-action:manipulation}
 header .w{min-height:0;padding-block:28px 88px}
 h1{font-size:92px}header p{font-size:16px;margin-top:12px}
 #th{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}#th button{flex:0 0 190px;scroll-snap-align:start}
-.tools{grid-template-columns:1fr 1fr;padding:14px;gap:12px 10px}.tools>label:first-child,.tools>label:nth-child(3){grid-column:1/-1}.tools>label:nth-child(3){order:3}#prov{order:4}.gr{grid-template-columns:minmax(0,1fr);gap:0}.gr b{line-height:30px}
+.tools{grid-template-columns:1fr 1fr;padding:14px;gap:12px 10px}.tools>label:first-child,.tools>.bg{grid-column:1/-1}.tools>.bg{order:3}#prov{order:4}.gr{grid-template-columns:minmax(0,1fr);gap:0}.gr b{line-height:30px}
 .seg button{padding:0 4px;font-size:14px}select{padding:0 8px;font-size:16px}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.chips button{flex:none}
 .row{margin-top:20px}.pr b{font-size:16px}
@@ -115,7 +117,7 @@ table{font-size:14px;table-layout:fixed;min-width:0}th,td{min-width:0;padding:9p
 <form class="tools" id="form">
 <label><span data-en="Search name or city">Cari nama atau kota</span><input type="search" id="q" placeholder="Misalnya Bandung" data-ph="e.g. Bali"></label>
 <div><span class="lab" data-en="When do you play">Main hari apa</span><div class="seg" id="day"><button type="button" data-d="wd" aria-pressed="true" data-en="Mon–Fri">Sen–Jum</button><button type="button" data-d="we" aria-pressed="false" data-en="Sat–Sun">Sab–Min</button></div></div>
-<label><span data-en="Budget:">Anggaran:</span> <span id="bl"></span><input type="range" id="bud" min="100" max="4000" step="100" value="4000"></label>
+<div class="bg"><label for="bud"><span data-en="Budget:">Anggaran:</span> <span id="bl"></span></label><div class="rg"><button type="button" id="bm">−</button><div><input type="range" id="bud" min="100" max="4000" step="100" value="4000"><small><span data-en="Min Rp100k">Min Rp100 rb</span><span data-en="Max Rp4M+">Maks Rp4 jt+</span></small></div><button type="button" id="bp">+</button></div></div>
 <label><span data-en="Sort by">Urutkan</span><select id="sort"><option value="q" data-en="Clearest source">Sumber terjelas</option><option value="lo" data-en="Lowest green fee">Green fee termurah</option><option value="hi" data-en="Highest green fee">Green fee termahal</option><option value="n" data-en="Name A to Z">Nama A sampai Z</option></select></label>
 <div id="prov"></div></form>
 <div class="row"><h2 id="count" aria-live="polite"></h2><p data-en="Price per person for the public, before the caddie tip">Harga per orang untuk pemain umum, sebelum tip caddie</p></div>
@@ -184,6 +186,7 @@ const over=L=>{last=L;if(typeof GEO==='undefined'){$('all').style.minHeight=Math
 const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.src=e.target.dataset.src}}),{rootMargin:'500px 0px'});
 const draw=()=>{
  const q=$('q').value.trim().toLowerCase(),b=+$('bud').value,s=$('sort').value,d=st.d;
+ $('bm').setAttribute('aria-disabled',b<=100);$('bp').setAttribute('aria-disabled',b>=4000);
  $('bl').textContent=b>=4000?t('semua harga','any price'):t('maks. ','up to ')+rp(b);
  const sc=[...document.querySelectorAll('#prov .chips')].map(x=>x.scrollLeft);$('prov').innerHTML=grp.map(([h,P])=>`<div class="gr"><b>${t(...h)}</b><div class="chips">${P.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${p===st.p}">${esc(pl(p))}${cnt(p)}</button>`).join('')}</div></div>`).join('');document.querySelectorAll('#prov .chips').forEach((x,i)=>x.scrollLeft=sc[i]||0);
  document.querySelectorAll('#day button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===d));
@@ -200,6 +203,7 @@ const table=()=>{const C=st.cmp.map(i=>X(COURSES.find(c=>c.id===i))),li=a=>a.map
  $('tbl').innerHTML='<table><tr><th></th>'+C.map(c=>`<th>${esc(c.n)}</th>`).join('')+'</tr>'+[[t('Lokasi','Location'),c=>esc(pl(c.k))],[t('Sen–Jum','Mon–Fri'),c=>fee(c.wd)],[t('Sab–Min','Sat–Sun'),c=>fee(c.we)],[t('Hole / par','Holes / par'),c=>(c.h||'?')+' / '+(c.par||'?')],[t('Panjang','Length'),c=>esc(c.len||t('Belum ada','Unknown'))],[t('Perancang','Designer'),c=>esc(c.des||t('Belum ada','Unknown'))],[t('Kondisi','Condition'),c=>esc(c.tp[1]==='INFO_KURANG'?t('Belum ada ulasan','No reviews yet'):c.tp[1])],[t('Golf malam','Night golf'),c=>c.ng?(c.ng.r?c.ng.r.map(x=>x.join(' ')).join('<br>'):esc(c.ng.n)):t('Tidak ditemukan','Not found')],[t('Plus','Pros'),c=>li(c.plus)],[t('Minus','Cons'),c=>c.min.length?li(c.min):'–'],['*Notes',c=>nts(c).length?li(nts(c)):'–'],[t('Sumber','Source'),c=>`<a href="${esc(c.src)}">${Qn()[c.q]}${c.d?', '+esc(c.d):''}</a>`]].map(([h,f])=>`<tr><th>${h}</th>${C.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`).join('')+'</table>';$('tbl').style.setProperty('--n',C.length)};
 $('form').addEventListener('submit',e=>e.preventDefault());
 ['q','bud','sort'].forEach(i=>$(i).addEventListener('input',draw));
+[['bm',-100],['bp',100]].forEach(([i,d])=>$(i).onclick=()=>{const x=$('bud'),v=x.value;x.value=+v+d;if(x.value!==v)draw()});
 $('day').addEventListener('click',e=>{const x=e.target.dataset.d;if(x){st.d=x;save();draw()}});
 $('prov').addEventListener('click',e=>{const x=e.target.dataset.p;if(x){st.p=x;draw()}});
 $('list').addEventListener('click',async e=>{const tb=e.target.closest('[data-t]'),z=e.target.closest('[data-z]');
@@ -231,6 +235,7 @@ hero(0);addEventListener('load',()=>slide((hi+1)%H.length));
 const setLang=async l=>{if(l==='en'&&typeof EN==='undefined')try{await js('en.js')}catch{l='id'}lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-en]').forEach(x=>{x._id??=x.innerHTML;x.innerHTML=l==='en'?x.dataset.en:x._id});
  const q=$('q');q._id??=q.placeholder;q.placeholder=l==='en'?q.dataset.ph:q._id;
+ $('bm').setAttribute('aria-label',t('Turunkan anggaran','Lower the budget'));$('bp').setAttribute('aria-label',t('Naikkan anggaran','Raise the budget'));
  $('up').setAttribute('aria-label',t('Kembali ke pencarian','Back to search'));$('list').setAttribute('aria-label',t('Daftar lapangan','Course list'));
  $('lead').textContent=t(`Jagoan cari lapangan golf se-Indonesia. Green fee, lokasi, dan plus minus ${COURSES.length} lapangan dari Aceh sampai Papua.`,`Your ace for finding golf courses across Indonesia. Green fees, locations, pros and cons of ${COURSES.length} courses from Aceh to Papua.`);
  $('phn').textContent=t(`Foto tersedia untuk ${np} lapangan, ${ns} di antaranya citra satelit, dengan tautan sumber di setiap foto. Tanggal pemotretan sering tidak dicantumkan sumbernya. Untuk foto pengunjung terbaru, buka Google Maps di kartunya.`,`Photos are available for ${np} courses, ${ns} of them satellite images, each linked to its source. Sources often do not say when a photo was taken. For recent visitor photos, open Google Maps on the card.`);
