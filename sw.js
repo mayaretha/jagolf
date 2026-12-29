@@ -1,6 +1,6 @@
 // Menyimpan aplikasi di perangkat. APP dan FOTO diisi oleh susun.cjs dari isi berkasnya,
 // jadi simpanan lama otomatis diganti setiap kali aplikasi diperbarui.
-const APP='app-8fee4576',FOTO='foto-54029408',AWAL=["./","lapangan.js?v=d7661f46","tips-semua.js?v=bab2f8b3","font/figtree.woff2"];
+const APP='app-2595980d',FOTO='foto-54029408',AWAL=["./","lapangan.js?v=d7661f46","tips-semua.js?v=bab2f8b3","font/figtree.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(AWAL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^(app|foto)-/.test(x)&&x!==APP&&x!==FOTO).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const ambil=async(req,nama)=>{const c=await caches.open(nama),r=await fetch(req);if(r.status===200)await c.put(req,r.clone());return r};

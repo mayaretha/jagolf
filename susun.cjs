@@ -1,6 +1,6 @@
 // Menyusun aplikasi dari berkas sumber: node susun.cjs (perlu esbuild dan playwright-core).
 // Sumber: sumber/index.html, sumber/sw.js, data.js, tips.js, luar.js, pos.js, en.js, geo.js, peta/, photos/.
-// Hasil : index.html, sw.js, lapangan.js, tips-semua.js. Jangan mengedit berkas hasil langsung.
+// Hasil : index.html, sw.js, lapangan.js, tips-semua.js, lapangan/*.html. Jangan mengedit berkas hasil langsung.
 const fs=require('fs'),path=require('path'),cr=require('crypto'),http=require('http'),D=__dirname+'/',rd=f=>fs.readFileSync(D+f,'utf8');
 const need=n=>{for(const p of(process.env.ALAT||'').split(':').concat(''))try{return require(p?path.join(p,n):n)}catch{}throw Error('butuh '+n)};
 const esbuild=need('esbuild'),{chromium}=need('playwright-core');
@@ -28,6 +28,11 @@ const hash=(...x)=>{const h=cr.createHash('sha1');x.forEach(y=>h.update(y));retu
   const S=await p.evaluate(()=>Object.fromEntries(['prov','th','count','bl'].map(i=>[i,document.getElementById(i).innerHTML])));await b.close();srv.close();
   for(const[i,x]of Object.entries(S)){const re=new RegExp(`(<(\\w+) id="${i}"[^>]*>)(</\\2>)`);if(!re.test(h)||!x)throw Error('salin '+i);h=h.replace(re,(m,o,_,c)=>o+x+c)}
   fs.writeFileSync(D+'index.html',h);
+  // Halaman kecil per lapangan, supaya tautan yang dibagikan tampil dengan nama dan fotonya
+  const W='https://mayaretha.github.io/jagolf/',e=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),rp=v=>v>=1000?'Rp'+String(v/1000).replace('.',',')+' jt':'Rp'+v+' rb';
+  fs.rmSync(D+'lapangan',{recursive:true,force:true});fs.mkdirSync(D+'lapangan');
+  for(const c of C){const g=fs.existsSync(D+`bagikan/${c.id}.jpg`),d=(c.wd?`Green fee mulai ${rp(c.wd[0])}. `:'')+`Lokasi, kondisi, tips, dan layout ${c.n}.`,u=`../#lapangan=${c.id}`;
+    fs.writeFileSync(D+`lapangan/${c.id}.html`,`<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${e(c.n)} | Jagolf</title><meta name="description" content="${e(d)}"><meta property="og:site_name" content="Jagolf"><meta property="og:title" content="${e(c.n+', '+c.k)}"><meta property="og:description" content="${e(d)}"><meta property="og:url" content="${W}lapangan/${c.id}.html"><meta property="og:image" content="${W}${g?`bagikan/${c.id}.jpg`:'ikon/pratinjau.jpg'}"><meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="1;url=${u}"><script>location.replace('${u}')</script><a href="${u}">Buka ${e(c.n)} di Jagolf</a></html>`)}
   const ph=[];const jalan=d=>fs.readdirSync(D+d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1).forEach(f=>f.isDirectory()?jalan(d+'/'+f.name):f.name.endsWith('.webp')&&ph.push(f.name,fs.readFileSync(D+d+'/'+f.name)));jalan('photos');
   const awal=['./','lapangan.js?v='+v['lapangan.js'],'tips-semua.js?v='+v['tips-semua.js'],'font/figtree.woff2'];
   fs.writeFileSync(D+'sw.js',rd('sumber/sw.js').replace('__APP__',hash(h,JSON.stringify(v),vp)).replace('__FOTO__',hash(...ph)).replace('__AWAL__',JSON.stringify(awal)));
