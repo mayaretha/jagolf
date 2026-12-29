@@ -85,327 +85,327 @@ const COURSES=[
 // Foto: id lapangan -> {f: berkas, s: halaman sumber, t: keterangan sumber dan tahun}
 const PHOTOS={
 "graha-famili": {
-"f": "photos/graha-famili.jpg",
+"f": "photos/graha-famili.webp",
 "s": "https://playgolf.id/golf_courses/golf-graha-famili/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "jatinangor": {
-"f": "photos/jatinangor.jpg",
+"f": "photos/jatinangor.webp",
 "s": "https://playgolf.id/golf_courses/jatinangor-national-golf-resort/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "iswahyudi": {
-"f": "photos/iswahyudi.jpg",
+"f": "photos/iswahyudi.webp",
 "s": "https://playgolf.id/golf_courses/lapangan-golf-lanud-iswahyudi/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "mountain-view": {
-"f": "photos/mountain-view.jpg",
+"f": "photos/mountain-view.webp",
 "s": "https://playgolf.id/golf_courses/mountain-view-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "cilangkap": {
-"f": "photos/cilangkap.jpg",
+"f": "photos/cilangkap.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-cilangkap/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "glantangan": {
-"f": "photos/glantangan.jpg",
+"f": "photos/glantangan.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-glantangan/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "palm-hill": {
-"f": "photos/palm-hill.jpg",
+"f": "photos/palm-hill.webp",
 "s": "https://playgolf.id/golf_courses/palm-hill-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "permata-sentul": {
-"f": "photos/permata-sentul.jpg",
+"f": "photos/permata-sentul.webp",
 "s": "https://playgolf.id/golf_courses/permata-sentul-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "pondok-indah": {
-"f": "photos/pondok-indah.jpg",
+"f": "photos/pondok-indah.webp",
 "s": "https://playgolf.id/golf_courses/pondok-indah-golf-course/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "senayan": {
-"f": "photos/senayan.jpg",
+"f": "photos/senayan.webp",
 "s": "https://playgolf.id/golf_courses/senayan-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "sentul-highlands": {
-"f": "photos/sentul-highlands.jpg",
+"f": "photos/sentul-highlands.webp",
 "s": "https://playgolf.id/golf_courses/sentul-highlands-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "tigaraksa": {
-"f": "photos/tigaraksa.jpg",
+"f": "photos/tigaraksa.webp",
 "s": "https://playgolf.id/golf_courses/tigaraksa-golf-residens/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "jagorawi": {
-"f": "photos/jagorawi.jpg",
+"f": "photos/jagorawi.webp",
 "s": "https://playgolf.id/golf_courses/jagorawi-golf-country-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "ciputra": {
-"f": "photos/ciputra.jpg",
+"f": "photos/ciputra.webp",
 "s": "https://playgolf.id/golf_courses/ciputra-golf-and-family-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "emeralda": {
-"f": "photos/emeralda.jpg",
+"f": "photos/emeralda.webp",
 "s": "https://playgolf.id/golf_courses/emeralda-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "rainbow-hills": {
-"f": "photos/rainbow-hills.jpg",
+"f": "photos/rainbow-hills.webp",
 "s": "https://playgolf.id/golf_courses/rainbow-hills-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "royale": {
-"f": "photos/royale.jpg",
+"f": "photos/royale.webp",
 "s": "https://playgolf.id/golf_courses/royale-jakarta-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "suvarna": {
-"f": "photos/suvarna.jpg",
+"f": "photos/suvarna.webp",
 "s": "https://playgolf.id/golf_courses/suvarna-jakarta-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "dago": {
-"f": "photos/dago.jpg",
+"f": "photos/dago.webp",
 "s": "https://playgolf.id/golf_courses/1917-heritage-dago-golf-course/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "cengkareng": {
-"f": "photos/cengkareng.jpg",
+"f": "photos/cengkareng.webp",
 "s": "https://playgolf.id/golf_courses/cengkareng-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "damai-bsd": {
-"f": "photos/damai-bsd.jpg",
+"f": "photos/damai-bsd.webp",
 "s": "https://playgolf.id/golf_courses/damai-indah-golf-bsd-course/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "gading-raya": {
-"f": "photos/gading-raya.jpg",
+"f": "photos/gading-raya.webp",
 "s": "https://playgolf.id/golf_courses/gading-raya-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "kemayoran": {
-"f": "photos/kemayoran.jpg",
+"f": "photos/kemayoran.webp",
 "s": "https://playgolf.id/golf_courses/golf-bandar-kemayoran-jakarta/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "gunung-geulis": {
-"f": "photos/gunung-geulis.jpg",
+"f": "photos/gunung-geulis.webp",
 "s": "https://playgolf.id/golf_courses/gunung-geulis-country-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "imperial": {
-"f": "photos/imperial.jpg",
+"f": "photos/imperial.webp",
 "s": "https://playgolf.id/golf_courses/imperial-klub-golf/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "jababeka": {
-"f": "photos/jababeka.jpg",
+"f": "photos/jababeka.webp",
 "s": "https://playgolf.id/golf_courses/jababeka-golf-country-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "jgc": {
-"f": "photos/jgc.jpg",
+"f": "photos/jgc.webp",
 "s": "https://playgolf.id/golf_courses/jakarta-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "kedaton": {
-"f": "photos/kedaton.jpg",
+"f": "photos/kedaton.webp",
 "s": "https://playgolf.id/golf_courses/kedaton-golf-and-country-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "bogor-raya": {
-"f": "photos/bogor-raya.jpg",
+"f": "photos/bogor-raya.webp",
 "s": "https://playgolf.id/golf_courses/klub-golf-bogor-raya/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "modern": {
-"f": "photos/modern.jpg",
+"f": "photos/modern.webp",
 "s": "https://playgolf.id/golf_courses/modern-golf-country-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "pangkalan-jati": {
-"f": "photos/pangkalan-jati.jpg",
+"f": "photos/pangkalan-jati.webp",
 "s": "https://playgolf.id/golf_courses/pangkalan-jati-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "parahyangan": {
-"f": "photos/parahyangan.jpg",
+"f": "photos/parahyangan.webp",
 "s": "https://playgolf.id/golf_courses/parahyangan-golf/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "pondok-cabe": {
-"f": "photos/pondok-cabe.jpg",
+"f": "photos/pondok-cabe.webp",
 "s": "https://playgolf.id/golf_courses/pondok-cabe-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "rancamaya": {
-"f": "photos/rancamaya.jpg",
+"f": "photos/rancamaya.webp",
 "s": "https://playgolf.id/golf_courses/rancamaya-golf-and-country-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "riverside": {
-"f": "photos/riverside.jpg",
+"f": "photos/riverside.webp",
 "s": "https://playgolf.id/golf_courses/riverside-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "sedayu": {
-"f": "photos/sedayu.jpg",
+"f": "photos/sedayu.webp",
 "s": "https://playgolf.id/golf_courses/sedayu-indo-golf/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "taman-dayu": {
-"f": "photos/taman-dayu.jpg",
+"f": "photos/taman-dayu.webp",
 "s": "https://playgolf.id/golf_courses/taman-dayu-golf-club-resort/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "lotus-lakes": {
-"f": "photos/lotus-lakes.jpg",
+"f": "photos/lotus-lakes.webp",
 "s": "https://playgolf.id/golf_courses/lotuslakes-golf-club/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "pakuwon": {
-"f": "photos/pakuwon.jpg",
+"f": "photos/pakuwon.webp",
 "s": "https://playgolf.id/golf_courses/pakuwon-golf-family-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "bukit-darmo": {
-"f": "photos/bukit-darmo.jpg",
+"f": "photos/bukit-darmo.webp",
 "s": "https://playgolf.id/golf_courses/bukit-darmo-golf-surabaya/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "finna": {
-"f": "photos/finna.jpg",
+"f": "photos/finna.webp",
 "s": "https://playgolf.id/golf_courses/finna-golf-country-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "abd-saleh": {
-"f": "photos/abd-saleh.jpg",
+"f": "photos/abd-saleh.webp",
 "s": "https://playgolf.id/golf_courses/abdul-rachman-saleh-padang-golf/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "araya": {
-"f": "photos/araya.jpg",
+"f": "photos/araya.webp",
 "s": "https://playgolf.id/golf_courses/araya-golf-family-club/",
 "t": "playgolf.id, diunggah Feb 2025"
 },
 "borobudur": {
-"f": "photos/borobudur.jpg",
+"f": "photos/borobudur.webp",
 "s": "https://playgolf.id/golf_courses/borobudur-international-golf-country-club/",
 "t": "playgolf.id, diunggah Feb 2025"
 },
 "candi": {
-"f": "photos/candi.jpg",
+"f": "photos/candi.webp",
 "s": "https://playgolf.id/golf_courses/candi-golf-club/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "damai-pik": {
-"f": "photos/damai-pik.jpg",
+"f": "photos/damai-pik.webp",
 "s": "https://playgolf.id/golf_courses/damai-indah-golf-pik-course/",
 "t": "playgolf.id, diunggah Feb 2025"
 },
 "petrokimia": {
-"f": "photos/petrokimia.jpg",
+"f": "photos/petrokimia.webp",
 "s": "https://playgolf.id/golf_courses/golf-petrokimia-gresik/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "hyatt": {
-"f": "photos/hyatt.jpg",
+"f": "photos/hyatt.webp",
 "s": "https://playgolf.id/golf_courses/hyatt-regency-golf/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "ngamplang": {
-"f": "photos/ngamplang.jpg",
+"f": "photos/ngamplang.webp",
 "s": "https://playgolf.id/golf_courses/lapangan-golf-ngamplang/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "tanjung-lesung": {
-"f": "photos/tanjung-lesung.jpg",
+"f": "photos/tanjung-lesung.webp",
 "s": "https://playgolf.id/golf_courses/lapangan-golf-tanjung-lesung/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "manyaran": {
-"f": "photos/manyaran.jpg",
+"f": "photos/manyaran.webp",
 "s": "https://playgolf.id/golf_courses/manyaran-indah-golf-course/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "merapi": {
-"f": "photos/merapi.jpg",
+"f": "photos/merapi.webp",
 "s": "https://playgolf.id/golf_courses/merapi-golf-club/",
 "t": "playgolf.id, diunggah Sep 2024"
 },
 "adi-soemarmo": {
-"f": "photos/adi-soemarmo.jpg",
+"f": "photos/adi-soemarmo.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-adi-soemarmo/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "adisutjipto": {
-"f": "photos/adisutjipto.jpg",
+"f": "photos/adisutjipto.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-adisutjipto/",
 "t": "playgolf.id, diunggah Jan 2025"
 },
 "halim": {
-"f": "photos/halim.jpg",
+"f": "photos/halim.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-halim/",
 "t": "playgolf.id, diunggah Feb 2025"
 },
 "mrica": {
-"f": "photos/mrica.jpg",
+"f": "photos/mrica.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-mrica/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "kujang": {
-"f": "photos/kujang.jpg",
+"f": "photos/kujang.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-pupuk-kujang/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "wijayakusuma": {
-"f": "photos/wijayakusuma.jpg",
+"f": "photos/wijayakusuma.webp",
 "s": "https://playgolf.id/golf_courses/padang-golf-wijayakusuma/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "palm-springs": {
-"f": "photos/palm-springs.jpg",
+"f": "photos/palm-springs.webp",
 "s": "https://playgolf.id/golf_courses/palm-spring-golf-karawang/",
 "t": "playgolf.id, diunggah Feb 2025"
 },
 "tritih": {
-"f": "photos/tritih.jpg",
+"f": "photos/tritih.webp",
 "s": "https://playgolf.id/golf_courses/pertamina-tritih-golf-and-country-club-cilacap/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "prima": {
-"f": "photos/prima.jpg",
+"f": "photos/prima.webp",
 "s": "https://playgolf.id/golf_courses/prima-golf/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "cirebon": {
-"f": "photos/cirebon.jpg",
+"f": "photos/cirebon.webp",
 "s": "https://playgolf.id/golf_courses/royal-cirebon-golf-country-club/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "krakatau": {
-"f": "photos/krakatau.jpg",
+"f": "photos/krakatau.webp",
 "s": "https://playgolf.id/golf_courses/royale-krakatau-golf-country-club/",
 "t": "playgolf.id, diunggah Feb 2025"
 },
 "ahmad-yani": {
-"f": "photos/ahmad-yani.jpg",
+"f": "photos/ahmad-yani.webp",
 "s": "https://playgolf.id/golf_courses/sby521-yani-golf/",
 "t": "playgolf.id, diunggah Apr 2025"
 },
 "semarang-royale": {
-"f": "photos/semarang-royale.jpg",
+"f": "photos/semarang-royale.webp",
 "s": "https://playgolf.id/golf_courses/semarang-royale-golf/",
 "t": "playgolf.id, diunggah Apr 2025"
 }
