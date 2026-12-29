@@ -1,12 +1,12 @@
 // Menyusun aplikasi dari berkas sumber: node susun.cjs (perlu esbuild dan playwright-core).
-// Sumber: sumber/index.html, sumber/sw.js, data.js, tips.js, luar.js, pos.js, en.js, geo.js, peta/, photos/.
+// Sumber: sumber/index.html, sumber/sw.js, data.js, tips.js, luar.js, rinci.js, pos.js, en.js, geo.js, peta/, photos/.
 // Hasil : index.html, sw.js, lapangan.js, tips-semua.js, lapangan/*.html. Jangan mengedit berkas hasil langsung.
 const fs=require('fs'),path=require('path'),cr=require('crypto'),http=require('http'),D=__dirname+'/',rd=f=>fs.readFileSync(D+f,'utf8');
 const need=n=>{for(const p of(process.env.ALAT||'').split(':').concat(''))try{return require(p?path.join(p,n):n)}catch{}throw Error('butuh '+n)};
 const esbuild=need('esbuild'),{chromium}=need('playwright-core');
 const hash=(...x)=>{const h=cr.createHash('sha1');x.forEach(y=>h.update(y));return h.digest('hex').slice(0,8)};
 (async()=>{
-  const {C,P,T,O}=new Function(['data.js','tips.js','luar.js','pos.js'].map(rd).join('\n')+';return{C:COURSES,P:PHOTOS,T:TIPS,O:POS}')();
+  const {C,P,T,O}=new Function(['data.js','tips.js','luar.js','rinci.js','pos.js'].map(rd).join('\n')+';return{C:COURSES,P:PHOTOS,T:TIPS,O:POS}')();
   const mini=async(x,l)=>(await esbuild.transform(x,{loader:l,minify:true,target:['safari15','chrome100']})).code.trim();
   // Tingkat atas harus tetap bernama COURSES dst., karena dipakai skrip di index.html
   // JSON dengan nama kunci tanpa tanda kutip
