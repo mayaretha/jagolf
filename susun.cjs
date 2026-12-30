@@ -7,6 +7,7 @@ const esbuild=need('esbuild'),{chromium}=need('playwright-core');
 const hash=(...x)=>{const h=cr.createHash('sha1');x.forEach(y=>h.update(y));return h.digest('hex').slice(0,8)};
 (async()=>{
   const {C,P,T,O}=new Function(['data.js','tips.js','luar.js','rinci.js','pos.js'].map(rd).join('\n')+';return{C:COURSES,P:PHOTOS,T:TIPS,O:POS}')();
+  const pop=JSON.parse(rd('populer.json'));for(const c of C){c.o=pop.indexOf(c.id);if(c.o<0)c.o=999}
   const mini=async(x,l)=>(await esbuild.transform(x,{loader:l,minify:true,target:['safari15','chrome100']})).code.trim();
   // Tingkat atas harus tetap bernama COURSES dst., karena dipakai skrip di index.html
   // JSON dengan nama kunci tanpa tanda kutip
@@ -34,7 +35,7 @@ const hash=(...x)=>{const h=cr.createHash('sha1');x.forEach(y=>h.update(y));retu
   const W='https://mayaretha.github.io/jagolf/',e=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),rp=v=>v>=1000?'Rp'+String(v/1000).replace('.',',')+' jt':'Rp'+v+' rb';
   fs.rmSync(D+'lapangan',{recursive:true,force:true});fs.mkdirSync(D+'lapangan');
   for(const c of C){const g=fs.existsSync(D+`bagikan/${c.id}.jpg`),d=(c.wd?`Green fee mulai ${rp(c.wd[0])}. `:'')+`Lokasi, kondisi, tips, dan layout ${c.n}.`,u=`../#lapangan=${c.id}`;
-    fs.writeFileSync(D+`lapangan/${c.id}.html`,`<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${e(c.n)} | Jagolf</title><meta name="description" content="${e(d)}"><meta property="og:site_name" content="Jagolf"><meta property="og:title" content="${e(c.n+', '+c.k)}"><meta property="og:description" content="${e(d)}"><meta property="og:url" content="${W}lapangan/${c.id}.html"><meta property="og:image" content="${W}${g?`bagikan/${c.id}.jpg`:'ikon/pratinjau.jpg'}"><meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="1;url=${u}"><script>location.replace('${u}')</script><a href="${u}">Buka ${e(c.n)} di Jagolf</a></html>`)}
+    fs.writeFileSync(D+`lapangan/${c.id}.html`,`<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${e(c.n)} | Jagolf</title><meta name="description" content="${e(d)}"><meta property="og:site_name" content="Jagolf"><meta property="og:title" content="${e(c.n+', '+c.k)}"><meta property="og:description" content="${e(d)}"><meta property="og:url" content="${W}lapangan/${c.id}.html"><meta property="og:image" content="${W}${g?`bagikan/${c.id}.jpg`:'ikon/pratinjau.jpg'}"><meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="1;url=${u}"><script>location.replace('${u}'+(/^#[\\d-]+$/.test(location.hash)?'&main='+location.hash.slice(1):''))</script><a href="${u}">Buka ${e(c.n)} di Jagolf</a></html>`)}
   const ph=[];const jalan=d=>fs.readdirSync(D+d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1).forEach(f=>f.isDirectory()?jalan(d+'/'+f.name):f.name.endsWith('.webp')&&ph.push(f.name,fs.readFileSync(D+d+'/'+f.name)));jalan('photos');jalan('satelit');
   const awal=['./','lapangan.js?v='+v['lapangan.js'],'tips-semua.js?v='+v['tips-semua.js'],'font/figtree.woff2'];
   fs.writeFileSync(D+'sw.js',rd('sumber/sw.js').replace('__APP__',hash(h,JSON.stringify(v),vp)).replace('__FOTO__',hash(...ph)).replace('__AWAL__',JSON.stringify(awal)));
